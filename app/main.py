@@ -1,4 +1,4 @@
-from fastapi import FastAPI, Depends, HTTPException, status
+from fastapi import FastAPI, Depends, HTTPException, status, Form
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from prometheus_client import make_asgi_app
@@ -57,6 +57,31 @@ async def shutdown_event():
     logger.info(f"Shutting down {settings.APP_NAME}")
 
 
+# Root endpoint
+@app.get("/")
+async def root():
+    """Root endpoint with API information"""
+    return {
+        "app": settings.APP_NAME,
+        "version": settings.APP_VERSION,
+        "status": "running",
+        "docs": "/api/docs",
+        "redoc": "/api/redoc",
+        "health": "/health",
+        "endpoints": {
+            "auth": "/api/auth/*",
+            "alerts": "/api/alerts",
+            "siem": "/api/siem/*",
+            "wazuh": "/api/wazuh/*",
+            "threat_intel": "/api/threat-intel/*",
+            "playbooks": "/api/playbooks/*",
+            "ml": "/api/ml/*",
+            "correlation": "/api/correlation/*",
+            "cases": "/api/cases"
+        }
+    }
+
+
 # Health check
 @app.get("/health")
 async def health_check():
@@ -71,7 +96,7 @@ async def health_check():
 
 # Authentication endpoints
 @app.post("/api/auth/login")
-async def login(username: str, password: str, db=Depends(get_db)):
+async def login(username: str = Form(...), password: str = Form(...), db=Depends(get_db)):
     """User login"""
     user = db.query(User).filter(User.username == username).first()
     
@@ -104,7 +129,7 @@ async def login(username: str, password: str, db=Depends(get_db)):
 
 
 @app.post("/api/auth/register")
-async def register(username: str, email: str, password: str, db=Depends(get_db)):
+async def register(username: str = Form(...), email: str = Form(...), password: str = Form(...), db=Depends(get_db)):
     """User registration"""
     # Check if user exists
     existing_user = db.query(User).filter(

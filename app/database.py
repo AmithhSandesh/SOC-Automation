@@ -29,4 +29,26 @@ def get_db():
 
 def init_db():
     """Initialize database tables"""
+    from app.models import User
+    from app.auth import get_password_hash
+    
     Base.metadata.create_all(bind=engine)
+    
+    # Create default admin user if not exists
+    db = SessionLocal()
+    try:
+        admin_user = db.query(User).filter(User.username == "admin").first()
+        if not admin_user:
+            admin_user = User(
+                username="admin",
+                email="admin@socautomation.local",
+                hashed_password=get_password_hash("Admin@123456"),
+                is_admin=True,
+                is_active=True
+            )
+            db.add(admin_user)
+            db.commit()
+            print("Default admin user created: admin / Admin@123456")
+    finally:
+        db.close()
+

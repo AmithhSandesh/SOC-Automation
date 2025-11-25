@@ -50,6 +50,9 @@ class Settings(BaseSettings):
     # AlienVault OTX
     OTX_API_KEY: str
 
+    # AbuseIPDB
+    ABUSEIPDB_API_KEY: str
+
     # TheHive
     THEHIVE_URL: str
     THEHIVE_API_KEY: str

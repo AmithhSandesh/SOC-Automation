@@ -34,6 +34,7 @@ class Alert(Base):
     ml_classification = Column(String)
     status = Column(String, default="open", index=True)  # open, investigating, closed
     assigned_to = Column(Integer, ForeignKey("users.id"))
+    case_id = Column(Integer, ForeignKey("cases.id"), nullable=True)
     created_at = Column(DateTime(timezone=True), server_default=func.now())
     updated_at = Column(DateTime(timezone=True), onupdate=func.now())
     
