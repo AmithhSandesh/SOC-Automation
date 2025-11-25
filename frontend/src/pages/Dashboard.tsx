@@ -36,7 +36,7 @@ export default function Dashboard() {
 
   const { data: recentAlerts, isLoading: alertsLoading } = useQuery({
     queryKey: ["recentAlerts"],
-    queryFn: () => alertsAPI.getAlerts({ limit: 10, skip: 0 }),
+    queryFn: () => alertsAPI.getAlerts({ limit: 10 }),
     refetchInterval: 10000, // Refresh every 10 seconds
   });
 
@@ -47,7 +47,7 @@ export default function Dashboard() {
   });
 
   const statisticsData = stats?.data || {};
-  const alerts = recentAlerts?.data?.items || [];
+  const alerts = recentAlerts?.data?.alerts || [];
   const correlationData = correlationStats?.data || {};
 
   // Stat cards
@@ -222,7 +222,7 @@ export default function Dashboard() {
                     </span>
                   </td>
                   <td className="px-4 py-3 text-sm text-gray-900">
-                    {alert.description}
+                    {alert.title || alert.description}
                   </td>
                   <td className="px-4 py-3 text-sm text-gray-600">
                     {alert.source || "SIEM"}
@@ -231,7 +231,7 @@ export default function Dashboard() {
                     <span className="badge badge-info">{alert.status}</span>
                   </td>
                   <td className="px-4 py-3 text-sm text-gray-600">
-                    {formatRelativeTime(alert.timestamp)}
+                    {formatRelativeTime(alert.created_at || alert.timestamp)}
                   </td>
                 </tr>
               ))}

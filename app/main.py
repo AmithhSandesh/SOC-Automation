@@ -325,6 +325,30 @@ async def add_correlation_rule(
 
 
 # Alert Management endpoints
+@app.get("/api/alerts/statistics")
+async def get_alert_statistics(
+    db=Depends(get_db),
+    current_user: dict = Depends(get_current_user)
+):
+    """Get alert statistics from database"""
+    total_alerts = db.query(Alert).count()
+    critical_alerts = db.query(Alert).filter(Alert.severity == "critical").count()
+    high_alerts = db.query(Alert).filter(Alert.severity == "high").count()
+    medium_alerts = db.query(Alert).filter(Alert.severity == "medium").count()
+    low_alerts = db.query(Alert).filter(Alert.severity == "low").count()
+    open_alerts = db.query(Alert).filter(Alert.status == "open").count()
+    
+    return {
+        "total_alerts": total_alerts,
+        "critical_alerts": critical_alerts,
+        "high_alerts": high_alerts,
+        "medium_alerts": medium_alerts,
+        "low_alerts": low_alerts,
+        "open_alerts": open_alerts,
+        "closed_alerts": db.query(Alert).filter(Alert.status == "closed").count(),
+    }
+
+
 @app.get("/api/alerts")
 async def list_alerts(
     status: Optional[str] = None,
