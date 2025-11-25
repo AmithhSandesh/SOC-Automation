@@ -1,0 +1,62 @@
+name: brute_force_response
+description: Automated response to brute force attacks
+version: "1.0"
+enabled: true
+
+triggers:
+  - type: correlation
+    conditions:
+      rule_name: ["Multiple Failed Logins"]
+
+steps:
+  - name: Enrich Attacker IP
+    action: enrich_ioc
+    parameters:
+      ioc_value: $context.event.source_ip
+      ioc_type: ip
+    output_var: ip_enrichment
+
+  - name: Create TheHive Case
+    action: create_case
+    parameters:
+      title: "Brute Force Attack Detected: $context.event.source_ip"
+      description: |
+        Brute force attack detected and blocked.
+        
+        Attacker IP: $context.event.source_ip
+        Target User: $context.event.target_user
+        Failed Attempts: $context.event.count
+        Time Window: $context.event.time_window
+      severity: 3
+      tlp: 2
+      tags:
+        - automated
+        - brute-force
+        - authentication
+    output_var: case
+
+  - name: Add IP Observable
+    action: add_observable
+    parameters:
+      case_id: $results.case.case_id
+      data_type: ip
+      data: $context.event.source_ip
+      message: "Attacker IP performing brute force"
+      ioc: true
+
+  - name: Block Attacker IP
+    action: block_ip
+    parameters:
+      ip_address: $context.event.source_ip
+      duration: 3600
+      reason: "Brute force attack detected"
+
+  - name: Send Notification
+    action: send_notification
+    parameters:
+      message: |
+        Brute force attack blocked.
+        
+        Attacker IP: $context.event.source_ip blocked for 1 hour
+        Failed attempts: $context.event.count
+        Case ID: $results.case.case_id

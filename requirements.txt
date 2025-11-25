@@ -1,0 +1,55 @@
+# Web Framework
+fastapi==0.109.0
+uvicorn[standard]==0.27.0
+python-multipart==0.0.6
+pydantic==2.5.3
+pydantic-settings==2.1.0
+
+# Authentication & Security
+python-jose[cryptography]==3.3.0
+passlib[bcrypt]==1.7.4
+bcrypt==4.1.2
+
+# Database
+sqlalchemy==2.0.25
+alembic==1.13.1
+psycopg2-binary==2.9.9
+
+# SIEM Integration
+elasticsearch==8.11.1
+requests==2.31.0
+
+# Threat Intelligence
+pymisp==2.4.182
+OTXv2==1.5.12
+
+# Case Management
+thehive4py==1.8.1
+
+# Machine Learning
+scikit-learn==1.4.0
+pandas==2.2.0
+numpy==1.26.3
+joblib==1.3.2
+imbalanced-learn==0.12.0
+
+# Monitoring & Logging
+prometheus-client==0.19.0
+python-json-logger==2.0.7
+
+# Task Queue
+celery==5.3.6
+redis==5.0.1
+
+# Testing
+pytest==7.4.4
+pytest-asyncio==0.23.3
+pytest-cov==4.1.0
+httpx==0.26.0
+
+# Utilities
+python-dotenv==1.0.0
+aiohttp==3.9.1
+pyyaml==6.0.1
+jinja2==3.1.3
+schedule==1.2.1

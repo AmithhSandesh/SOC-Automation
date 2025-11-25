@@ -1,0 +1,67 @@
+name: suspicious_activity_investigation
+description: Automated investigation of suspicious activities
+version: "1.0"
+enabled: true
+
+triggers:
+  - type: alert
+    conditions:
+      severity: ["medium", "high"]
+      ml_classification: ["suspicious"]
+
+steps:
+  - name: Extract and Enrich IOCs
+    action: enrich_ioc
+    parameters:
+      ioc_value: $context.alert.source_ip
+      ioc_type: ip
+    output_var: enrichment
+
+  - name: Conditional Check - High Threat
+    action: conditional
+    parameters:
+      condition: $results.enrichment.verdict == "malicious"
+    output_var: is_malicious
+
+  - name: Create High Priority Case
+    action: create_case
+    parameters:
+      title: "Suspicious Activity Investigation: $context.alert.title"
+      description: |
+        Suspicious activity detected requiring investigation.
+        
+        Alert ID: $context.alert.alert_id
+        Source: $context.alert.source
+        Classification: $context.alert.ml_classification
+        Confidence: $context.alert.ml_confidence
+        
+        Threat Intelligence:
+        Verdict: $results.enrichment.verdict
+        Confidence: $results.enrichment.confidence
+      severity: 2
+      tlp: 2
+      tags:
+        - automated
+        - investigation
+        - ml-detected
+    output_var: case
+
+  - name: Add Observables
+    action: add_observable
+    parameters:
+      case_id: $results.case.case_id
+      data_type: ip
+      data: $context.alert.source_ip
+      message: "Source IP from suspicious activity"
+      ioc: false
+
+  - name: Send Notification for Review
+    action: send_notification
+    parameters:
+      message: |
+        New case created for analyst review.
+        
+        Case ID: $results.case.case_id
+        Alert: $context.alert.title
+        ML Classification: $context.alert.ml_classification
+        TI Verdict: $results.enrichment.verdict
