@@ -22,7 +22,7 @@ steps:
       title: "Brute Force Attack Detected: $context.event.source_ip"
       description: |
         Brute force attack detected and blocked.
-        
+
         Attacker IP: $context.event.source_ip
         Target User: $context.event.target_user
         Failed Attempts: $context.event.count
@@ -56,7 +56,7 @@ steps:
     parameters:
       message: |
         Brute force attack blocked.
-        
+
         Attacker IP: $context.event.source_ip blocked for 1 hour
         Failed attempts: $context.event.count
         Case ID: $results.case.case_id

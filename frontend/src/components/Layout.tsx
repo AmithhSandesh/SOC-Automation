@@ -1,7 +1,7 @@
-import { Outlet, Link, useLocation, useNavigate } from 'react-router-dom';
-import { useAuthStore } from '../store/authStore';
-import { wsService } from '../lib/websocket';
-import { useEffect } from 'react';
+import { Outlet, Link, useLocation, useNavigate } from "react-router-dom";
+import { useAuthStore } from "../store/authStore";
+import { wsService } from "../lib/websocket";
+import { useEffect } from "react";
 import {
   FiHome,
   FiAlertTriangle,
@@ -13,8 +13,8 @@ import {
   FiSettings,
   FiLogOut,
   FiMenu,
-} from 'react-icons/fi';
-import { useState } from 'react';
+} from "react-icons/fi";
+import { useState } from "react";
 
 export default function Layout() {
   const location = useLocation();
@@ -33,18 +33,18 @@ export default function Layout() {
 
   const handleLogout = () => {
     logout();
-    navigate('/login');
+    navigate("/login");
   };
 
   const navigation = [
-    { name: 'Dashboard', href: '/', icon: FiHome },
-    { name: 'Alerts', href: '/alerts', icon: FiAlertTriangle },
-    { name: 'Threat Intel', href: '/threat-intel', icon: FiShield },
-    { name: 'Playbooks', href: '/playbooks', icon: FiGrid },
-    { name: 'Correlation', href: '/correlation', icon: FiActivity },
-    { name: 'Machine Learning', href: '/ml', icon: FiCpu },
-    { name: 'Cases', href: '/cases', icon: FiBriefcase },
-    { name: 'Settings', href: '/settings', icon: FiSettings },
+    { name: "Dashboard", href: "/", icon: FiHome },
+    { name: "Alerts", href: "/alerts", icon: FiAlertTriangle },
+    { name: "Threat Intel", href: "/threat-intel", icon: FiShield },
+    { name: "Playbooks", href: "/playbooks", icon: FiGrid },
+    { name: "Correlation", href: "/correlation", icon: FiActivity },
+    { name: "Machine Learning", href: "/ml", icon: FiCpu },
+    { name: "Cases", href: "/cases", icon: FiBriefcase },
+    { name: "Settings", href: "/settings", icon: FiSettings },
   ];
 
   return (
@@ -52,7 +52,7 @@ export default function Layout() {
       {/* Sidebar */}
       <div
         className={`${
-          sidebarOpen ? 'w-64' : 'w-20'
+          sidebarOpen ? "w-64" : "w-20"
         } bg-gray-900 text-white transition-all duration-300 flex flex-col`}
       >
         {/* Logo */}
@@ -81,12 +81,14 @@ export default function Layout() {
                 to={item.href}
                 className={`flex items-center px-3 py-3 rounded-lg transition-colors ${
                   isActive
-                    ? 'bg-primary-600 text-white'
-                    : 'text-gray-300 hover:bg-gray-800 hover:text-white'
-                } ${!sidebarOpen && 'justify-center'}`}
+                    ? "bg-primary-600 text-white"
+                    : "text-gray-300 hover:bg-gray-800 hover:text-white"
+                } ${!sidebarOpen && "justify-center"}`}
               >
-                <item.icon className={`h-5 w-5 ${sidebarOpen && 'mr-3'}`} />
-                {sidebarOpen && <span className="font-medium">{item.name}</span>}
+                <item.icon className={`h-5 w-5 ${sidebarOpen && "mr-3"}`} />
+                {sidebarOpen && (
+                  <span className="font-medium">{item.name}</span>
+                )}
               </Link>
             );
           })}
@@ -103,10 +105,10 @@ export default function Layout() {
           <button
             onClick={handleLogout}
             className={`flex items-center w-full px-3 py-2 text-gray-300 rounded-lg hover:bg-gray-800 hover:text-white transition-colors ${
-              !sidebarOpen && 'justify-center'
+              !sidebarOpen && "justify-center"
             }`}
           >
-            <FiLogOut className={`h-5 w-5 ${sidebarOpen && 'mr-3'}`} />
+            <FiLogOut className={`h-5 w-5 ${sidebarOpen && "mr-3"}`} />
             {sidebarOpen && <span>Logout</span>}
           </button>
         </div>
@@ -117,7 +119,8 @@ export default function Layout() {
         {/* Header */}
         <header className="bg-white shadow-sm h-16 flex items-center justify-between px-6">
           <h1 className="text-2xl font-bold text-gray-900">
-            {navigation.find((item) => item.href === location.pathname)?.name || 'SOC Automation'}
+            {navigation.find((item) => item.href === location.pathname)?.name ||
+              "SOC Automation"}
           </h1>
           <div className="flex items-center space-x-4">
             <div className="flex items-center space-x-2">

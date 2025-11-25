@@ -29,12 +29,12 @@ steps:
       title: "Suspicious Activity Investigation: $context.alert.title"
       description: |
         Suspicious activity detected requiring investigation.
-        
+
         Alert ID: $context.alert.alert_id
         Source: $context.alert.source
         Classification: $context.alert.ml_classification
         Confidence: $context.alert.ml_confidence
-        
+
         Threat Intelligence:
         Verdict: $results.enrichment.verdict
         Confidence: $results.enrichment.confidence
@@ -60,7 +60,7 @@ steps:
     parameters:
       message: |
         New case created for analyst review.
-        
+
         Case ID: $results.case.case_id
         Alert: $context.alert.title
         ML Classification: $context.alert.ml_classification

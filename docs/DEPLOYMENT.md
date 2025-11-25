@@ -136,7 +136,7 @@ docker-compose down -v
 Create `docker-compose.prod.yml`:
 
 ```yaml
-version: '3.8'
+version: "3.8"
 
 services:
   api:
@@ -149,7 +149,7 @@ services:
       replicas: 2
       resources:
         limits:
-          cpus: '2'
+          cpus: "2"
           memory: 2G
 
   worker:
@@ -161,6 +161,7 @@ services:
 ```
 
 Deploy:
+
 ```bash
 docker-compose -f docker-compose.yml -f docker-compose.prod.yml up -d
 ```
@@ -242,6 +243,7 @@ railway domain
 ### Railway Configuration Files
 
 **railway.json**:
+
 ```json
 {
   "$schema": "https://railway.app/railway.schema.json",
@@ -258,6 +260,7 @@ railway domain
 ```
 
 **Procfile**:
+
 ```
 web: uvicorn app.main:app --host 0.0.0.0 --port $PORT
 worker: celery -A app.tasks.celery_app worker --loglevel=info
@@ -433,16 +436,19 @@ az webapp config appsettings set \
 ### Security
 
 1. **Environment Variables**
+
    - Never commit sensitive data
    - Use secrets management (AWS Secrets Manager, Azure Key Vault)
    - Rotate keys regularly
 
 2. **SSL/TLS**
+
    - Enable HTTPS only
    - Use valid certificates
    - Configure HSTS headers
 
 3. **Network Security**
+
    - Use VPC/VNet
    - Configure security groups
    - Enable firewall rules
@@ -457,17 +463,20 @@ az webapp config appsettings set \
 ### Performance
 
 1. **Scaling**
+
    - Horizontal scaling for API
    - Multiple Celery workers
    - Database read replicas
    - Redis cluster
 
 2. **Caching**
+
    - Redis for session storage
    - Cache frequent queries
    - CDN for static assets
 
 3. **Database**
+
    - Connection pooling
    - Query optimization
    - Regular VACUUM
@@ -482,6 +491,7 @@ az webapp config appsettings set \
 ### Backup & Recovery
 
 1. **Database Backups**
+
 ```bash
 # PostgreSQL backup
 pg_dump -h localhost -U user soc_automation > backup.sql
@@ -491,6 +501,7 @@ pg_dump -h localhost -U user soc_automation > backup.sql
 ```
 
 2. **Application Backups**
+
    - Git repository
    - Configuration files
    - ML models
@@ -504,11 +515,13 @@ pg_dump -h localhost -U user soc_automation > backup.sql
 ### High Availability
 
 1. **Load Balancing**
+
    - Multiple API instances
    - Health checks
    - Session affinity
 
 2. **Database HA**
+
    - Primary-replica setup
    - Automatic failover
    - Connection pooling
@@ -521,16 +534,19 @@ pg_dump -h localhost -U user soc_automation > backup.sql
 ### Logging & Monitoring
 
 1. **Structured Logging**
+
    - JSON format
    - Correlation IDs
    - Log aggregation (ELK, Splunk)
 
 2. **Metrics**
+
    - Prometheus metrics
    - Grafana dashboards
    - Alerting rules
 
 3. **Health Checks**
+
 ```python
 @app.get("/health")
 async def health():
@@ -545,11 +561,13 @@ async def health():
 ### Maintenance
 
 1. **Updates**
+
    - Regular dependency updates
    - Security patches
    - Database migrations
 
 2. **Monitoring**
+
    - Resource usage
    - Error rates
    - Response times
@@ -568,6 +586,7 @@ async def health():
 ### Common Issues
 
 1. **Database Connection Failed**
+
 ```bash
 # Check connection
 psql -h localhost -U user -d soc_automation
@@ -577,6 +596,7 @@ postgresql://user:password@host:5432/database
 ```
 
 2. **Redis Connection Failed**
+
 ```bash
 # Test Redis
 redis-cli -h localhost ping
@@ -586,6 +606,7 @@ redis://localhost:6379/0
 ```
 
 3. **Celery Not Processing Tasks**
+
 ```bash
 # Check worker status
 celery -A app.tasks.celery_app inspect active
@@ -595,6 +616,7 @@ celery -A app.tasks.celery_app purge
 ```
 
 4. **API Not Responding**
+
 ```bash
 # Check logs
 docker-compose logs api
@@ -611,5 +633,6 @@ netstat -tulpn | grep 8000
 ## Support
 
 For deployment issues:
+
 - GitHub Issues: https://github.com/AmithhSandesh/SOC-Automation/issues
 - Documentation: https://github.com/AmithhSandesh/SOC-Automation/docs

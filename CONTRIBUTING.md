@@ -32,21 +32,25 @@ Enhancement suggestions are tracked as GitHub issues. When creating an enhanceme
 
 1. **Fork the repository**
 2. **Create a branch** from `main`
+
    ```bash
    git checkout -b feature/amazing-feature
    ```
 
 3. **Make your changes**
+
    - Follow the code style guidelines
    - Add tests for new functionality
    - Update documentation as needed
 
 4. **Commit your changes**
+
    ```bash
    git commit -m 'Add amazing feature'
    ```
 
 5. **Push to your fork**
+
    ```bash
    git push origin feature/amazing-feature
    ```
@@ -95,11 +99,11 @@ def process_alerts(
 ) -> List[Dict]:
     """
     Process and filter alerts based on severity.
-    
+
     Args:
         alerts: List of alert dictionaries
         severity_filter: Optional severity level to filter by
-    
+
     Returns:
         Filtered list of alerts
     """
@@ -157,6 +161,7 @@ SOC-Automation/
 ## Areas for Contribution
 
 ### High Priority
+
 - Additional threat intelligence sources
 - More SOAR playbook templates
 - Enhanced ML models
@@ -164,6 +169,7 @@ SOC-Automation/
 - Security improvements
 
 ### Medium Priority
+
 - Additional integrations (EDR, SIEM, etc.)
 - UI/Dashboard development
 - Advanced correlation rules
@@ -171,6 +177,7 @@ SOC-Automation/
 - Export/import functionality
 
 ### Good First Issues
+
 - Documentation improvements
 - Test coverage improvements
 - Code cleanup and refactoring

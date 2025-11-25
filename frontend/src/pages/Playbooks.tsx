@@ -1,47 +1,48 @@
-import { useState } from 'react';
-import { useMutation, useQuery } from '@tanstack/react-query';
-import { playbooksAPI } from '../lib/api';
-import { FiPlay, FiClock, FiCheckCircle, FiXCircle } from 'react-icons/fi';
-import toast from 'react-hot-toast';
-import { formatRelativeTime } from '../lib/utils';
+import { useState } from "react";
+import { useMutation, useQuery } from "@tanstack/react-query";
+import { playbooksAPI } from "../lib/api";
+import { FiPlay, FiClock, FiCheckCircle, FiXCircle } from "react-icons/fi";
+import toast from "react-hot-toast";
+import { formatRelativeTime } from "../lib/utils";
 
 export default function Playbooks() {
-  const [selectedPlaybook, setSelectedPlaybook] = useState('malware_response');
+  const [selectedPlaybook, setSelectedPlaybook] = useState("malware_response");
   const [context, setContext] = useState('{"alert": {"id": "example"}}');
 
   const { data: executions } = useQuery({
-    queryKey: ['playbook-executions'],
+    queryKey: ["playbook-executions"],
     queryFn: () => playbooksAPI.getExecutions({ limit: 10 }),
     refetchInterval: 10000,
   });
 
   const executeMutation = useMutation({
-    mutationFn: () => playbooksAPI.execute(selectedPlaybook, JSON.parse(context)),
+    mutationFn: () =>
+      playbooksAPI.execute(selectedPlaybook, JSON.parse(context)),
     onSuccess: () => {
-      toast.success('Playbook execution started');
+      toast.success("Playbook execution started");
     },
     onError: () => {
-      toast.error('Failed to execute playbook');
+      toast.error("Failed to execute playbook");
     },
   });
 
   const playbooks = [
     {
-      id: 'malware_response',
-      name: 'Malware Response',
-      description: 'Automated response for malware detection alerts',
+      id: "malware_response",
+      name: "Malware Response",
+      description: "Automated response for malware detection alerts",
       steps: 5,
     },
     {
-      id: 'brute_force_response',
-      name: 'Brute Force Response',
-      description: 'Response workflow for brute force attacks',
+      id: "brute_force_response",
+      name: "Brute Force Response",
+      description: "Response workflow for brute force attacks",
       steps: 4,
     },
     {
-      id: 'suspicious_activity_investigation',
-      name: 'Suspicious Activity Investigation',
-      description: 'Investigation workflow for suspicious activities',
+      id: "suspicious_activity_investigation",
+      name: "Suspicious Activity Investigation",
+      description: "Investigation workflow for suspicious activities",
       steps: 6,
     },
   ];
@@ -51,17 +52,17 @@ export default function Playbooks() {
       JSON.parse(context);
       executeMutation.mutate();
     } catch (e) {
-      toast.error('Invalid JSON context');
+      toast.error("Invalid JSON context");
     }
   };
 
   const getStatusIcon = (status: string) => {
     switch (status) {
-      case 'completed':
+      case "completed":
         return <FiCheckCircle className="text-success-600" />;
-      case 'failed':
+      case "failed":
         return <FiXCircle className="text-danger-600" />;
-      case 'running':
+      case "running":
         return <FiClock className="text-warning-600 animate-spin" />;
       default:
         return <FiClock className="text-gray-600" />;
@@ -82,8 +83,8 @@ export default function Playbooks() {
             key={playbook.id}
             className={`card cursor-pointer transition-all ${
               selectedPlaybook === playbook.id
-                ? 'ring-2 ring-primary-500 border-primary-500'
-                : 'hover:shadow-lg'
+                ? "ring-2 ring-primary-500 border-primary-500"
+                : "hover:shadow-lg"
             }`}
             onClick={() => setSelectedPlaybook(playbook.id)}
           >
@@ -135,7 +136,9 @@ export default function Playbooks() {
             className="btn btn-primary flex items-center space-x-2"
           >
             <FiPlay />
-            <span>{executeMutation.isPending ? 'Executing...' : 'Execute Playbook'}</span>
+            <span>
+              {executeMutation.isPending ? "Executing..." : "Execute Playbook"}
+            </span>
           </button>
         </div>
       </div>

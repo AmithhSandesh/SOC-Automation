@@ -5,6 +5,7 @@ Congratulations! Your SOC Automation Platform is ready with both backend API and
 ## 📦 What You Have
 
 ### Backend (Python/FastAPI)
+
 - ✅ SIEM Integration (Wazuh + Elasticsearch)
 - ✅ Threat Intelligence (MISP, VirusTotal, OTX)
 - ✅ SOAR Playbook Engine
@@ -15,6 +16,7 @@ Congratulations! Your SOC Automation Platform is ready with both backend API and
 - ✅ Async Task Processing (Celery)
 
 ### Frontend (React/TypeScript)
+
 - ✅ Real-time Dashboard with Charts
 - ✅ Alert Management Interface
 - ✅ Threat Intelligence UI
@@ -26,6 +28,7 @@ Congratulations! Your SOC Automation Platform is ready with both backend API and
 ## 🚀 Quick Start (3 Steps)
 
 ### Step 1: Start All Services
+
 ```bash
 cd /Users/amiths/SOC-Automation
 docker-compose up -d
@@ -35,15 +38,16 @@ Wait 30 seconds for all services to initialize.
 
 ### Step 2: Access the Application
 
-| Service | URL | Purpose |
-|---------|-----|---------|
-| **Web Interface** | http://localhost:3000 | Main UI Dashboard |
-| **API Docs** | http://localhost:8000/api/docs | Interactive API Documentation |
-| **Health Check** | http://localhost:8000/health | Backend Health Status |
+| Service           | URL                            | Purpose                       |
+| ----------------- | ------------------------------ | ----------------------------- |
+| **Web Interface** | http://localhost:3000          | Main UI Dashboard             |
+| **API Docs**      | http://localhost:8000/api/docs | Interactive API Documentation |
+| **Health Check**  | http://localhost:8000/health   | Backend Health Status         |
 
 ### Step 3: Login
 
 **Default Credentials:**
+
 - Username: `admin`
 - Password: `Admin@123456`
 
@@ -52,17 +56,20 @@ Wait 30 seconds for all services to initialize.
 ## 🎯 What to Try First
 
 ### 1. Explore the Dashboard (2 minutes)
+
 - View real-time metrics
 - See alert trends chart
 - Check system health indicators
 
 ### 2. Manage Alerts (3 minutes)
+
 - Navigate to "Alerts" page
 - Try filtering by severity
 - Click an alert to see details
 - Update alert status
 
 ### 3. Enrich an IOC (2 minutes)
+
 - Go to "Threat Intel" page
 - Enter an IP address: `8.8.8.8`
 - Select "IP Address" type
@@ -70,6 +77,7 @@ Wait 30 seconds for all services to initialize.
 - View multi-source results
 
 ### 4. Execute a Playbook (3 minutes)
+
 - Navigate to "Playbooks" page
 - Select "Malware Response"
 - Modify the JSON context if needed
@@ -79,6 +87,7 @@ Wait 30 seconds for all services to initialize.
 ## 🛠️ Development Setup
 
 ### Backend Development
+
 ```bash
 # Install Python dependencies
 pip install -r requirements.txt
@@ -91,6 +100,7 @@ uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 ```
 
 ### Frontend Development
+
 ```bash
 cd frontend
 
@@ -152,6 +162,7 @@ SOC-Automation/
 ### Environment Variables
 
 **Backend (.env):**
+
 ```env
 # Security
 SECRET_KEY=your-secret-key-change-this
@@ -177,6 +188,7 @@ THEHIVE_API_KEY=your-thehive-key
 ```
 
 **Frontend (.env):**
+
 ```env
 VITE_API_URL=http://localhost:8000
 VITE_WS_URL=ws://localhost:8000
@@ -209,19 +221,20 @@ VITE_WS_URL=ws://localhost:8000
 
 When you run `docker-compose up -d`, the following services start:
 
-| Service | Port | Description |
-|---------|------|-------------|
-| frontend | 3000 | React UI with Nginx |
-| api | 8000 | FastAPI backend |
-| worker | - | Celery async worker |
-| beat | - | Celery scheduler |
-| postgres | 5432 | PostgreSQL database |
-| redis | 6379 | Redis cache/queue |
-| elasticsearch | 9200 | Elasticsearch SIEM |
+| Service       | Port | Description         |
+| ------------- | ---- | ------------------- |
+| frontend      | 3000 | React UI with Nginx |
+| api           | 8000 | FastAPI backend     |
+| worker        | -    | Celery async worker |
+| beat          | -    | Celery scheduler    |
+| postgres      | 5432 | PostgreSQL database |
+| redis         | 6379 | Redis cache/queue   |
+| elasticsearch | 9200 | Elasticsearch SIEM  |
 
 ## 🔍 Monitoring & Logs
 
 ### View Service Logs
+
 ```bash
 # All services
 docker-compose logs -f
@@ -236,17 +249,20 @@ docker-compose logs --tail=100 api
 ```
 
 ### Check Service Status
+
 ```bash
 docker-compose ps
 ```
 
 ### Health Checks
+
 - Backend: http://localhost:8000/health
 - Metrics: http://localhost:9090/metrics
 
 ## 🧪 Testing
 
 ### Backend Tests
+
 ```bash
 # Install test dependencies
 pip install pytest pytest-asyncio
@@ -259,6 +275,7 @@ pytest --cov=app
 ```
 
 ### Frontend Tests
+
 ```bash
 cd frontend
 
@@ -272,6 +289,7 @@ npm run build
 ## 🚀 Production Deployment
 
 ### Option 1: Docker (Recommended)
+
 ```bash
 # Build images
 docker-compose build
@@ -284,7 +302,9 @@ docker-compose up -d --scale worker=3
 ```
 
 ### Option 2: Manual Deployment
+
 See [DEPLOYMENT.md](docs/DEPLOYMENT.md) for detailed guides on:
+
 - Railway
 - AWS ECS
 - Azure App Service
@@ -307,21 +327,22 @@ Before deploying to production:
 
 ## 📚 Documentation
 
-| Document | Purpose |
-|----------|---------|
-| [README.md](README.md) | Main documentation |
-| [FRONTEND_SETUP.md](FRONTEND_SETUP.md) | Frontend setup guide |
-| [frontend/README.md](frontend/README.md) | UI documentation |
-| [docs/API.md](docs/API.md) | API reference |
-| [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) | Deployment guide |
-| [CONTRIBUTING.md](CONTRIBUTING.md) | Contribution guidelines |
-| [QUICKSTART.md](QUICKSTART.md) | Quick reference |
+| Document                                 | Purpose                 |
+| ---------------------------------------- | ----------------------- |
+| [README.md](README.md)                   | Main documentation      |
+| [FRONTEND_SETUP.md](FRONTEND_SETUP.md)   | Frontend setup guide    |
+| [frontend/README.md](frontend/README.md) | UI documentation        |
+| [docs/API.md](docs/API.md)               | API reference           |
+| [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) | Deployment guide        |
+| [CONTRIBUTING.md](CONTRIBUTING.md)       | Contribution guidelines |
+| [QUICKSTART.md](QUICKSTART.md)           | Quick reference         |
 
 ## 🐛 Troubleshooting
 
 ### Frontend Issues
 
 **Problem:** Frontend not loading
+
 ```bash
 # Check if running
 docker ps | grep frontend
@@ -334,6 +355,7 @@ docker-compose logs frontend
 ```
 
 **Problem:** API connection failed
+
 - Verify backend is running: `curl http://localhost:8000/health`
 - Check VITE_API_URL in frontend/.env
 - Check browser console for CORS errors
@@ -341,6 +363,7 @@ docker-compose logs frontend
 ### Backend Issues
 
 **Problem:** Database connection failed
+
 ```bash
 # Check database
 docker-compose exec postgres psql -U socuser -d soc_automation
@@ -351,6 +374,7 @@ docker-compose up -d
 ```
 
 **Problem:** Celery not processing tasks
+
 ```bash
 # Check worker logs
 docker-compose logs worker
@@ -362,6 +386,7 @@ docker-compose restart worker
 ### General Issues
 
 **Problem:** Port already in use
+
 ```bash
 # Check what's using the port
 lsof -i :3000  # Frontend
@@ -371,6 +396,7 @@ lsof -i :8000  # Backend
 ```
 
 **Problem:** Docker build fails
+
 ```bash
 # Clean everything
 docker-compose down -v
@@ -384,6 +410,7 @@ docker-compose up -d
 ## 🎓 Learning Resources
 
 ### Getting Started
+
 1. Watch the dashboard update in real-time
 2. Create test alerts using `scripts/generate_test_data.py`
 3. Try enriching different IOC types
@@ -391,6 +418,7 @@ docker-compose up -d
 5. Explore the API docs at /api/docs
 
 ### Advanced Usage
+
 - Custom playbook creation
 - ML model training
 - Correlation rule customization
@@ -427,6 +455,7 @@ Now that everything is set up:
 ## ⭐ Features Roadmap
 
 Current features are production-ready. Future enhancements:
+
 - Advanced ML model tuning UI
 - Custom dashboard widgets
 - Multi-tenant support

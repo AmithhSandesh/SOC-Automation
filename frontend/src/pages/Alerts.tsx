@@ -1,17 +1,22 @@
-import { useQuery } from '@tanstack/react-query';
-import { alertsAPI } from '../lib/api';
-import { formatDate, getSeverityColor, getStatusColor, truncate } from '../lib/utils';
-import { FiSearch, FiDownload, FiEye } from 'react-icons/fi';
-import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { useQuery } from "@tanstack/react-query";
+import { alertsAPI } from "../lib/api";
+import {
+  formatDate,
+  getSeverityColor,
+  getStatusColor,
+  truncate,
+} from "../lib/utils";
+import { FiSearch, FiDownload, FiEye } from "react-icons/fi";
+import { useState } from "react";
+import { Link } from "react-router-dom";
 
 export default function Alerts() {
-  const [search, setSearch] = useState('');
-  const [severity, setSeverity] = useState('');
-  const [status, setStatus] = useState('');
+  const [search, setSearch] = useState("");
+  const [severity, setSeverity] = useState("");
+  const [status, setStatus] = useState("");
 
   const { data, isLoading } = useQuery({
-    queryKey: ['alerts', search, severity, status],
+    queryKey: ["alerts", search, severity, status],
     queryFn: () =>
       alertsAPI.getAlerts({
         search,
@@ -26,15 +31,21 @@ export default function Alerts() {
 
   const handleExport = () => {
     const csv = [
-      ['ID', 'Severity', 'Description', 'Status', 'Timestamp'].join(','),
+      ["ID", "Severity", "Description", "Status", "Timestamp"].join(","),
       ...alerts.map((alert: any) =>
-        [alert.id, alert.severity, alert.description, alert.status, alert.timestamp].join(',')
+        [
+          alert.id,
+          alert.severity,
+          alert.description,
+          alert.status,
+          alert.timestamp,
+        ].join(",")
       ),
-    ].join('\n');
+    ].join("\n");
 
-    const blob = new Blob([csv], { type: 'text/csv' });
+    const blob = new Blob([csv], { type: "text/csv" });
     const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
+    const link = document.createElement("a");
     link.href = url;
     link.download = `alerts-${new Date().toISOString()}.csv`;
     link.click();
@@ -46,9 +57,14 @@ export default function Alerts() {
       <div className="flex justify-between items-center">
         <div>
           <h2 className="text-2xl font-bold text-gray-900">Security Alerts</h2>
-          <p className="text-gray-600 mt-1">Monitor and manage security alerts</p>
+          <p className="text-gray-600 mt-1">
+            Monitor and manage security alerts
+          </p>
         </div>
-        <button onClick={handleExport} className="btn btn-secondary flex items-center space-x-2">
+        <button
+          onClick={handleExport}
+          className="btn btn-secondary flex items-center space-x-2"
+        >
           <FiDownload />
           <span>Export CSV</span>
         </button>
@@ -83,7 +99,11 @@ export default function Alerts() {
             </select>
           </div>
           <div>
-            <select className="input" value={status} onChange={(e) => setStatus(e.target.value)}>
+            <select
+              className="input"
+              value={status}
+              onChange={(e) => setStatus(e.target.value)}
+            >
               <option value="">All Statuses</option>
               <option value="open">Open</option>
               <option value="investigating">Investigating</option>
@@ -129,14 +149,18 @@ export default function Alerts() {
                 {alerts.map((alert: any) => (
                   <tr key={alert.id} className="hover:bg-gray-50">
                     <td className="px-4 py-3">
-                      <span className={`badge ${getSeverityColor(alert.severity)}`}>
+                      <span
+                        className={`badge ${getSeverityColor(alert.severity)}`}
+                      >
                         {alert.severity}
                       </span>
                     </td>
                     <td className="px-4 py-3 text-sm text-gray-900">
                       {truncate(alert.description, 80)}
                     </td>
-                    <td className="px-4 py-3 text-sm text-gray-600">{alert.source || 'SIEM'}</td>
+                    <td className="px-4 py-3 text-sm text-gray-600">
+                      {alert.source || "SIEM"}
+                    </td>
                     <td className="px-4 py-3">
                       <span className={`badge ${getStatusColor(alert.status)}`}>
                         {alert.status}
@@ -158,7 +182,9 @@ export default function Alerts() {
               </tbody>
             </table>
             {alerts.length === 0 && (
-              <div className="text-center py-12 text-gray-500">No alerts found</div>
+              <div className="text-center py-12 text-gray-500">
+                No alerts found
+              </div>
             )}
           </div>
         )}

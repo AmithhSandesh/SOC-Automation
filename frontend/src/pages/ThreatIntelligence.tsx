@@ -1,29 +1,34 @@
-import { useState } from 'react';
-import { useMutation } from '@tanstack/react-query';
-import { threatIntelAPI } from '../lib/api';
-import { FiSearch, FiAlertCircle, FiCheckCircle, FiXCircle } from 'react-icons/fi';
-import toast from 'react-hot-toast';
+import { useState } from "react";
+import { useMutation } from "@tanstack/react-query";
+import { threatIntelAPI } from "../lib/api";
+import {
+  FiSearch,
+  FiAlertCircle,
+  FiCheckCircle,
+  FiXCircle,
+} from "react-icons/fi";
+import toast from "react-hot-toast";
 
 export default function ThreatIntelligence() {
-  const [iocValue, setIocValue] = useState('');
-  const [iocType, setIocType] = useState('ip');
+  const [iocValue, setIocValue] = useState("");
+  const [iocType, setIocType] = useState("ip");
   const [result, setResult] = useState<any>(null);
 
   const enrichMutation = useMutation({
     mutationFn: () => threatIntelAPI.enrichIOC(iocValue, iocType),
     onSuccess: (data) => {
       setResult(data.data);
-      toast.success('IOC enriched successfully');
+      toast.success("IOC enriched successfully");
     },
     onError: () => {
-      toast.error('Failed to enrich IOC');
+      toast.error("Failed to enrich IOC");
     },
   });
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!iocValue.trim()) {
-      toast.error('Please enter an IOC value');
+      toast.error("Please enter an IOC value");
       return;
     }
     enrichMutation.mutate();
@@ -31,24 +36,24 @@ export default function ThreatIntelligence() {
 
   const getVerdictColor = (verdict: string) => {
     switch (verdict?.toLowerCase()) {
-      case 'malicious':
-        return 'text-danger-600 bg-danger-100';
-      case 'suspicious':
-        return 'text-warning-600 bg-warning-100';
-      case 'clean':
-        return 'text-success-600 bg-success-100';
+      case "malicious":
+        return "text-danger-600 bg-danger-100";
+      case "suspicious":
+        return "text-warning-600 bg-warning-100";
+      case "clean":
+        return "text-success-600 bg-success-100";
       default:
-        return 'text-gray-600 bg-gray-100';
+        return "text-gray-600 bg-gray-100";
     }
   };
 
   const getVerdictIcon = (verdict: string) => {
     switch (verdict?.toLowerCase()) {
-      case 'malicious':
+      case "malicious":
         return <FiXCircle className="text-danger-600" />;
-      case 'suspicious':
+      case "suspicious":
         return <FiAlertCircle className="text-warning-600" />;
-      case 'clean':
+      case "clean":
         return <FiCheckCircle className="text-success-600" />;
       default:
         return null;
@@ -58,8 +63,12 @@ export default function ThreatIntelligence() {
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="text-2xl font-bold text-gray-900">Threat Intelligence</h2>
-        <p className="text-gray-600 mt-1">Enrich IOCs with threat intelligence data</p>
+        <h2 className="text-2xl font-bold text-gray-900">
+          Threat Intelligence
+        </h2>
+        <p className="text-gray-600 mt-1">
+          Enrich IOCs with threat intelligence data
+        </p>
       </div>
 
       {/* Search Form */}
@@ -100,7 +109,9 @@ export default function ThreatIntelligence() {
             className="btn btn-primary flex items-center space-x-2"
           >
             <FiSearch />
-            <span>{enrichMutation.isPending ? 'Enriching...' : 'Enrich IOC'}</span>
+            <span>
+              {enrichMutation.isPending ? "Enriching..." : "Enrich IOC"}
+            </span>
           </button>
         </form>
       </div>
@@ -113,10 +124,14 @@ export default function ThreatIntelligence() {
             <h3 className="text-lg font-semibold mb-4">Verdict</h3>
             <div className="flex items-center space-x-3">
               {getVerdictIcon(result.verdict)}
-              <span className={`badge text-lg ${getVerdictColor(result.verdict)}`}>
+              <span
+                className={`badge text-lg ${getVerdictColor(result.verdict)}`}
+              >
                 {result.verdict}
               </span>
-              <span className="text-gray-600">Confidence: {result.confidence}%</span>
+              <span className="text-gray-600">
+                Confidence: {result.confidence}%
+              </span>
             </div>
           </div>
 
@@ -129,15 +144,21 @@ export default function ThreatIntelligence() {
                 <div className="space-y-2 text-sm">
                   <div className="flex justify-between">
                     <span className="text-gray-600">Malicious:</span>
-                    <span className="font-medium">{result.virustotal.malicious || 0}</span>
+                    <span className="font-medium">
+                      {result.virustotal.malicious || 0}
+                    </span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-gray-600">Suspicious:</span>
-                    <span className="font-medium">{result.virustotal.suspicious || 0}</span>
+                    <span className="font-medium">
+                      {result.virustotal.suspicious || 0}
+                    </span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-gray-600">Harmless:</span>
-                    <span className="font-medium">{result.virustotal.harmless || 0}</span>
+                    <span className="font-medium">
+                      {result.virustotal.harmless || 0}
+                    </span>
                   </div>
                 </div>
               </div>
@@ -150,11 +171,15 @@ export default function ThreatIntelligence() {
                 <div className="space-y-2 text-sm">
                   <div className="flex justify-between">
                     <span className="text-gray-600">Events:</span>
-                    <span className="font-medium">{result.misp.event_count || 0}</span>
+                    <span className="font-medium">
+                      {result.misp.event_count || 0}
+                    </span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-gray-600">Attributes:</span>
-                    <span className="font-medium">{result.misp.attribute_count || 0}</span>
+                    <span className="font-medium">
+                      {result.misp.attribute_count || 0}
+                    </span>
                   </div>
                 </div>
               </div>
@@ -167,11 +192,15 @@ export default function ThreatIntelligence() {
                 <div className="space-y-2 text-sm">
                   <div className="flex justify-between">
                     <span className="text-gray-600">Pulses:</span>
-                    <span className="font-medium">{result.otx.pulse_count || 0}</span>
+                    <span className="font-medium">
+                      {result.otx.pulse_count || 0}
+                    </span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-gray-600">Reputation:</span>
-                    <span className="font-medium">{result.otx.reputation || 'Unknown'}</span>
+                    <span className="font-medium">
+                      {result.otx.reputation || "Unknown"}
+                    </span>
                   </div>
                 </div>
               </div>

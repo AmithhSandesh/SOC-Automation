@@ -1,19 +1,19 @@
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { useParams, useNavigate } from 'react-router-dom';
-import { alertsAPI, threatIntelAPI, playbooksAPI } from '../lib/api';
-import { formatDate, getSeverityColor, getStatusColor } from '../lib/utils';
-import { FiArrowLeft, FiShield, FiPlay, FiCheck, FiX } from 'react-icons/fi';
-import toast from 'react-hot-toast';
-import { useState } from 'react';
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { useParams, useNavigate } from "react-router-dom";
+import { alertsAPI, threatIntelAPI, playbooksAPI } from "../lib/api";
+import { formatDate, getSeverityColor, getStatusColor } from "../lib/utils";
+import { FiArrowLeft, FiShield, FiPlay, FiCheck, FiX } from "react-icons/fi";
+import toast from "react-hot-toast";
+import { useState } from "react";
 
 export default function AlertDetail() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
-  const [selectedPlaybook, setSelectedPlaybook] = useState('malware_response');
+  const [selectedPlaybook, setSelectedPlaybook] = useState("malware_response");
 
   const { data: alertData, isLoading } = useQuery({
-    queryKey: ['alert', id],
+    queryKey: ["alert", id],
     queryFn: () => alertsAPI.getAlert(id!),
     enabled: !!id,
   });
@@ -21,16 +21,16 @@ export default function AlertDetail() {
   const updateStatusMutation = useMutation({
     mutationFn: (status: string) => alertsAPI.updateStatus(id!, status),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['alert', id] });
-      toast.success('Status updated successfully');
+      queryClient.invalidateQueries({ queryKey: ["alert", id] });
+      toast.success("Status updated successfully");
     },
   });
 
   const enrichMutation = useMutation({
     mutationFn: () => threatIntelAPI.enrichAlert(id!),
     onSuccess: () => {
-      toast.success('Alert enriched with threat intelligence');
-      queryClient.invalidateQueries({ queryKey: ['alert', id] });
+      toast.success("Alert enriched with threat intelligence");
+      queryClient.invalidateQueries({ queryKey: ["alert", id] });
     },
   });
 
@@ -38,7 +38,7 @@ export default function AlertDetail() {
     mutationFn: (playbook: string) =>
       playbooksAPI.execute(playbook, { alert: alert }),
     onSuccess: () => {
-      toast.success('Playbook execution started');
+      toast.success("Playbook execution started");
     },
   });
 
@@ -62,7 +62,7 @@ export default function AlertDetail() {
       <div className="flex items-center justify-between">
         <div className="flex items-center space-x-4">
           <button
-            onClick={() => navigate('/alerts')}
+            onClick={() => navigate("/alerts")}
             className="p-2 hover:bg-gray-100 rounded-lg"
           >
             <FiArrowLeft className="h-5 w-5" />
@@ -101,7 +101,11 @@ export default function AlertDetail() {
               <div>
                 <label className="text-sm text-gray-600">Severity</label>
                 <div className="mt-1">
-                  <span className={`badge text-lg ${getSeverityColor(alert.severity)}`}>
+                  <span
+                    className={`badge text-lg ${getSeverityColor(
+                      alert.severity
+                    )}`}
+                  >
                     {alert.severity}
                   </span>
                 </div>
@@ -112,11 +116,13 @@ export default function AlertDetail() {
               </div>
               <div>
                 <label className="text-sm text-gray-600">Source</label>
-                <p className="text-gray-900 mt-1">{alert.source || 'SIEM'}</p>
+                <p className="text-gray-900 mt-1">{alert.source || "SIEM"}</p>
               </div>
               <div>
                 <label className="text-sm text-gray-600">Timestamp</label>
-                <p className="text-gray-900 mt-1">{formatDate(alert.timestamp)}</p>
+                <p className="text-gray-900 mt-1">
+                  {formatDate(alert.timestamp)}
+                </p>
               </div>
             </div>
           </div>
@@ -140,20 +146,20 @@ export default function AlertDetail() {
               </span>
               <div className="mt-4 space-y-2">
                 <button
-                  onClick={() => updateStatusMutation.mutate('investigating')}
+                  onClick={() => updateStatusMutation.mutate("investigating")}
                   className="btn btn-secondary w-full"
                 >
                   Mark Investigating
                 </button>
                 <button
-                  onClick={() => updateStatusMutation.mutate('resolved')}
+                  onClick={() => updateStatusMutation.mutate("resolved")}
                   className="btn btn-success w-full flex items-center justify-center space-x-2"
                 >
                   <FiCheck />
                   <span>Resolve</span>
                 </button>
                 <button
-                  onClick={() => updateStatusMutation.mutate('false_positive')}
+                  onClick={() => updateStatusMutation.mutate("false_positive")}
                   className="btn btn-secondary w-full flex items-center justify-center space-x-2"
                 >
                   <FiX />
@@ -172,7 +178,9 @@ export default function AlertDetail() {
             >
               <option value="malware_response">Malware Response</option>
               <option value="brute_force_response">Brute Force Response</option>
-              <option value="suspicious_activity_investigation">Suspicious Activity</option>
+              <option value="suspicious_activity_investigation">
+                Suspicious Activity
+              </option>
             </select>
             <button
               onClick={() => executePlaybookMutation.mutate(selectedPlaybook)}

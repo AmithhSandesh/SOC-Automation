@@ -16,12 +16,14 @@ The platform now includes a modern, responsive web-based user interface built wi
 ## 🎯 Features
 
 ### ✅ SIEM Integration
+
 - **Wazuh API Integration** - Full integration with Wazuh security platform
 - **Elasticsearch/ELK Stack** - Alert ingestion, querying, and analytics
 - **Real-time Alert Monitoring** - Continuous monitoring of security events
 - **Advanced Search & Filtering** - Query alerts with complex filters
 
 ### ✅ Threat Intelligence
+
 - **MISP Integration** - Threat sharing and IOC management
 - **VirusTotal API** - File, IP, domain, and URL reputation checks
 - **AlienVault OTX** - Open Threat Exchange intelligence
@@ -29,6 +31,7 @@ The platform now includes a modern, responsive web-based user interface built wi
 - **IOC Extraction** - Automatic extraction from alerts
 
 ### ✅ SOAR (Security Orchestration, Automation and Response)
+
 - **Playbook Engine** - YAML-based playbook definitions
 - **Automated Response** - Trigger-based automation
 - **Pre-built Playbooks** - Malware response, brute force, investigations
@@ -36,24 +39,28 @@ The platform now includes a modern, responsive web-based user interface built wi
 - **Context-aware Execution** - Variable resolution and conditional logic
 
 ### ✅ Machine Learning
+
 - **Anomaly Detection** - Isolation Forest-based anomaly detection
 - **Alert Classification** - Random Forest classifier for alert categorization
 - **Automated Training** - Scheduled model retraining
 - **Real-time Scoring** - Inline ML analysis of alerts
 
 ### ✅ Case Management
+
 - **TheHive Integration** - Full case management capabilities
 - **Automated Case Creation** - Cases created from playbooks
 - **Observable Management** - Add IOCs and artifacts
 - **Task Management** - Automated task creation and assignment
 
 ### ✅ Real-time Correlation
+
 - **Multi-source Correlation** - Correlate events across sources
 - **Custom Rules** - Define correlation rules with conditions
 - **Time-windowed Analysis** - Configurable correlation windows
 - **Incident Generation** - Automatic incident creation
 
 ### ✅ REST API
+
 - **FastAPI Framework** - High-performance async API
 - **JWT Authentication** - Secure token-based auth
 - **40+ Endpoints** - Comprehensive API coverage
@@ -61,6 +68,7 @@ The platform now includes a modern, responsive web-based user interface built wi
 - **Prometheus Metrics** - Built-in monitoring
 
 ### ✅ Web Interface (NEW!)
+
 - **React Dashboard** - Real-time metrics and visualizations
 - **Alert Management UI** - Search, filter, manage alerts
 - **Threat Intel Interface** - IOC enrichment with visual results
@@ -72,6 +80,7 @@ The platform now includes a modern, responsive web-based user interface built wi
 - **Rate Limiting** - Configurable request limits
 
 ### ✅ Production Ready
+
 - **Docker Support** - Full containerization
 - **Docker Compose** - Multi-container orchestration
 - **Railway Deployment** - Cloud deployment configs
@@ -131,6 +140,7 @@ The platform now includes a modern, responsive web-based user interface built wi
 ## 💻 Requirements
 
 ### System Requirements
+
 - Python 3.11+
 - Docker & Docker Compose (for containerized deployment)
 - PostgreSQL 15+
@@ -138,11 +148,13 @@ The platform now includes a modern, responsive web-based user interface built wi
 - Elasticsearch 8+ (for SIEM integration)
 
 ### External Services (Required)
+
 - **Wazuh** - Security monitoring platform
 - **MISP** - Threat intelligence platform
 - **TheHive** - Case management platform
 
 ### API Keys (Required)
+
 - VirusTotal API Key
 - AlienVault OTX API Key
 
@@ -151,12 +163,14 @@ The platform now includes a modern, responsive web-based user interface built wi
 ### Method 1: Docker Compose (Recommended)
 
 1. **Clone the repository**
+
 ```bash
 git clone https://github.com/AmithhSandesh/SOC-Automation.git
 cd SOC-Automation
 ```
 
 2. **Configure environment variables**
+
 ```bash
 cp .env.example .env
 # Edit .env with your configuration
@@ -164,16 +178,19 @@ nano .env
 ```
 
 3. **Start the services**
+
 ```bash
 docker-compose up -d
 ```
 
 4. **Initialize the database**
+
 ```bash
 docker-compose exec api python -c "from app.database import init_db; init_db()"
 ```
 
 5. **Access the API**
+
 - API: http://localhost:8000
 - API Docs: http://localhost:8000/api/docs
 - Metrics: http://localhost:9090/metrics
@@ -181,23 +198,27 @@ docker-compose exec api python -c "from app.database import init_db; init_db()"
 ### Method 2: Manual Installation
 
 1. **Create virtual environment**
+
 ```bash
 python -m venv venv
 source venv/bin/activate  # On Windows: venv\Scripts\activate
 ```
 
 2. **Install dependencies**
+
 ```bash
 pip install -r requirements.txt
 ```
 
 3. **Configure environment**
+
 ```bash
 cp .env.example .env
 # Edit .env with your configuration
 ```
 
 4. **Set up database**
+
 ```bash
 # Create PostgreSQL database
 createdb soc_automation
@@ -207,6 +228,7 @@ python -c "from app.database import init_db; init_db()"
 ```
 
 5. **Start services**
+
 ```bash
 # Terminal 1: API Server
 uvicorn app.main:app --host 0.0.0.0 --port 8000
@@ -280,6 +302,7 @@ CORRELATION_THRESHOLD=3
 ### Authentication
 
 1. **Register a user**
+
 ```bash
 curl -X POST "http://localhost:8000/api/auth/register" \
   -H "Content-Type: application/json" \
@@ -291,12 +314,14 @@ curl -X POST "http://localhost:8000/api/auth/register" \
 ```
 
 2. **Login**
+
 ```bash
 curl -X POST "http://localhost:8000/api/auth/login" \
   -d "username=analyst&password=SecurePassword123!"
 ```
 
 3. **Use the token**
+
 ```bash
 TOKEN="your-jwt-token"
 curl -H "Authorization: Bearer $TOKEN" \
@@ -361,44 +386,53 @@ curl -X POST "http://localhost:8000/api/ml/anomaly/detect" \
 ## 📖 API Documentation
 
 Full API documentation is available at:
+
 - **Swagger UI**: http://localhost:8000/api/docs
 - **ReDoc**: http://localhost:8000/api/redoc
 
 ### Key Endpoints
 
 #### Authentication
+
 - `POST /api/auth/register` - Register new user
 - `POST /api/auth/login` - User login
 
 #### SIEM
+
 - `GET /api/siem/alerts` - Get Elasticsearch alerts
 - `GET /api/siem/statistics` - Get SIEM statistics
 - `GET /api/wazuh/alerts` - Get Wazuh alerts
 - `GET /api/wazuh/agents` - Get Wazuh agents
 
 #### Threat Intelligence
+
 - `POST /api/threat-intel/enrich` - Enrich IOC
 - `POST /api/threat-intel/enrich-alert` - Enrich alert
 
 #### SOAR
+
 - `POST /api/playbooks/execute` - Execute playbook
 - `POST /api/playbooks/create-template` - Create playbook template
 
 #### Machine Learning
+
 - `POST /api/ml/anomaly/detect` - Detect anomaly
 - `POST /api/ml/classify` - Classify alert
 
 #### Correlation
+
 - `POST /api/correlation/correlate` - Correlate event
 - `GET /api/correlation/statistics` - Get statistics
 - `POST /api/correlation/rules` - Add rule
 
 #### Alert Management
+
 - `GET /api/alerts` - List alerts
 - `GET /api/alerts/{id}` - Get alert details
 - `PUT /api/alerts/{id}/status` - Update status
 
 #### Case Management
+
 - `GET /api/cases` - List cases
 
 ## 🎭 Playbooks
@@ -406,12 +440,14 @@ Full API documentation is available at:
 ### Built-in Playbooks
 
 1. **malware_response.yaml** - Automated malware incident response
+
    - Enriches file hashes and IPs
    - Creates TheHive case
    - Quarantines files
    - Isolates infected hosts
 
 2. **brute_force_response.yaml** - Brute force attack response
+
    - Enriches attacker IP
    - Creates case
    - Blocks attacker IP
@@ -465,21 +501,25 @@ steps:
 ### Railway Deployment
 
 1. **Install Railway CLI**
+
 ```bash
 npm install -g @railway/cli
 ```
 
 2. **Login to Railway**
+
 ```bash
 railway login
 ```
 
 3. **Initialize project**
+
 ```bash
 railway init
 ```
 
 4. **Add environment variables**
+
 ```bash
 railway variables set DATABASE_URL=postgresql://...
 railway variables set REDIS_URL=redis://...
@@ -487,6 +527,7 @@ railway variables set REDIS_URL=redis://...
 ```
 
 5. **Deploy**
+
 ```bash
 railway up
 ```
@@ -596,12 +637,14 @@ This project is licensed under the MIT License - see the LICENSE file for detail
 ## 📞 Support
 
 For issues and questions:
+
 - GitHub Issues: https://github.com/AmithhSandesh/SOC-Automation/issues
 - Email: support@example.com
 
 ## 📊 Metrics & Monitoring
 
 Prometheus metrics available at `/metrics`:
+
 - Request counts and latencies
 - Task execution metrics
 - Alert processing statistics

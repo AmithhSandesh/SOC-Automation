@@ -10,17 +10,20 @@ cd SOC-Automation
 ```
 
 **Access:**
+
 - 🌐 Web Interface: http://localhost:3000
 - 📚 API Docs: http://localhost:8000/api/docs
 - ❤️ Health Check: http://localhost:8000/health
 
 **Login:**
+
 - Username: `admin`
 - Password: `Admin@123456`
 
 ## 📌 Essential Commands
 
 ### Docker Commands
+
 ```bash
 # Start all services
 docker-compose up -d
@@ -39,6 +42,7 @@ docker-compose down
 ```
 
 ### API Commands
+
 ```bash
 # Login
 curl -X POST http://localhost:8000/api/auth/login \
@@ -57,18 +61,19 @@ curl -X POST http://localhost:8000/api/threat-intel/enrich \
 
 ## 📖 Key Files
 
-| File | Purpose |
-|------|---------|
-| `.env` | Environment configuration |
-| `docker-compose.yml` | Service orchestration |
-| `app/main.py` | API application |
-| `app/config.py` | Settings |
-| `playbooks/*.yaml` | SOAR playbooks |
-| `requirements.txt` | Python dependencies |
+| File                 | Purpose                   |
+| -------------------- | ------------------------- |
+| `.env`               | Environment configuration |
+| `docker-compose.yml` | Service orchestration     |
+| `app/main.py`        | API application           |
+| `app/config.py`      | Settings                  |
+| `playbooks/*.yaml`   | SOAR playbooks            |
+| `requirements.txt`   | Python dependencies       |
 
 ## 🔧 Configuration
 
 ### Required Environment Variables
+
 ```bash
 # Security (Generate strong keys!)
 SECRET_KEY=your-secret-key
@@ -101,33 +106,40 @@ THEHIVE_API_KEY=your-key
 ## 📊 API Endpoints
 
 ### Authentication
+
 - `POST /api/auth/register` - Register user
 - `POST /api/auth/login` - Login
 
 ### SIEM
+
 - `GET /api/siem/alerts` - Get Elasticsearch alerts
 - `GET /api/siem/statistics` - Get statistics
 - `GET /api/wazuh/alerts` - Get Wazuh alerts
 - `GET /api/wazuh/agents` - Get agents
 
 ### Threat Intelligence
+
 - `POST /api/threat-intel/enrich` - Enrich IOC
 - `POST /api/threat-intel/enrich-alert` - Enrich alert
 
 ### SOAR
+
 - `POST /api/playbooks/execute` - Execute playbook
 - `POST /api/playbooks/create-template` - Create template
 
 ### Machine Learning
+
 - `POST /api/ml/anomaly/detect` - Detect anomaly
 - `POST /api/ml/classify` - Classify alert
 
 ### Correlation
+
 - `POST /api/correlation/correlate` - Correlate event
 - `GET /api/correlation/statistics` - Get stats
 - `POST /api/correlation/rules` - Add rule
 
 ### Alerts
+
 - `GET /api/alerts` - List alerts
 - `GET /api/alerts/{id}` - Get alert
 - `PUT /api/alerts/{id}/status` - Update status
@@ -154,6 +166,7 @@ steps:
 ```
 
 ### Available Actions
+
 - `enrich_ioc` - Enrich IOC
 - `create_case` - Create case
 - `add_observable` - Add observable
@@ -168,6 +181,7 @@ steps:
 ## 🐛 Troubleshooting
 
 ### Database Connection Issues
+
 ```bash
 # Check database
 docker-compose exec postgres psql -U socuser -d soc_automation
@@ -179,6 +193,7 @@ docker-compose exec api python -c "from app.database import init_db; init_db()"
 ```
 
 ### API Not Responding
+
 ```bash
 # Check logs
 docker-compose logs api
@@ -191,6 +206,7 @@ docker-compose ps
 ```
 
 ### Celery Not Processing
+
 ```bash
 # Check worker logs
 docker-compose logs worker
@@ -205,16 +221,19 @@ docker-compose restart worker
 ## 📈 Monitoring
 
 ### Health Check
+
 ```bash
 curl http://localhost:8000/health
 ```
 
 ### Metrics
+
 ```bash
 curl http://localhost:9090/metrics
 ```
 
 ### View Logs
+
 ```bash
 # All services
 docker-compose logs -f
@@ -248,21 +267,25 @@ docker-compose logs --tail=100 api
 ## 💡 Tips
 
 1. **Use environment-specific configs**
+
    ```bash
    cp .env.example .env.production
    ```
 
 2. **Scale workers**
+
    ```bash
    docker-compose up -d --scale worker=3
    ```
 
 3. **Backup database**
+
    ```bash
    docker-compose exec postgres pg_dump -U socuser soc_automation > backup.sql
    ```
 
 4. **Monitor resource usage**
+
    ```bash
    docker stats
    ```
@@ -275,6 +298,7 @@ docker-compose logs --tail=100 api
 ## 🎯 Common Use Cases
 
 ### Enrich suspicious IP
+
 ```python
 import requests
 
@@ -287,6 +311,7 @@ print(response.json())
 ```
 
 ### Execute malware response
+
 ```python
 response = requests.post(
     "http://localhost:8000/api/playbooks/execute",
@@ -304,6 +329,7 @@ response = requests.post(
 ```
 
 ### Check for anomalies
+
 ```python
 response = requests.post(
     "http://localhost:8000/api/ml/anomaly/detect",

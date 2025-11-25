@@ -129,4 +129,4 @@ class MLModel(Base):
     training_data_size = Column(Integer)
     is_active = Column(Boolean, default=True)
     trained_at = Column(DateTime(timezone=True), server_default=func.now())
-    metadata = Column(JSON)
+    model_metadata = Column(JSON)

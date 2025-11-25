@@ -15,6 +15,7 @@ All endpoints (except `/auth/register` and `/auth/login`) require JWT authentica
 **Endpoint:** `POST /auth/login`
 
 **Request:**
+
 ```json
 {
   "username": "analyst",
@@ -23,6 +24,7 @@ All endpoints (except `/auth/register` and `/auth/login`) require JWT authentica
 ```
 
 **Response:**
+
 ```json
 {
   "access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
@@ -49,6 +51,7 @@ Authorization: Bearer <your-token>
 ### Authentication
 
 #### Register User
+
 ```http
 POST /auth/register
 Content-Type: application/json
@@ -61,6 +64,7 @@ Content-Type: application/json
 ```
 
 Response: `201 Created`
+
 ```json
 {
   "message": "User created successfully",
@@ -69,6 +73,7 @@ Response: `201 Created`
 ```
 
 #### Login
+
 ```http
 POST /auth/login
 Content-Type: application/x-www-form-urlencoded
@@ -83,16 +88,19 @@ Response: `200 OK` (see Authentication section)
 ### SIEM Integration
 
 #### Get Elasticsearch Alerts
+
 ```http
 GET /siem/alerts?time_range=24&size=100
 Authorization: Bearer <token>
 ```
 
 **Query Parameters:**
+
 - `time_range` (int): Time range in hours (default: 24)
 - `size` (int): Number of results (default: 100)
 
 Response:
+
 ```json
 {
   "alerts": [
@@ -109,12 +117,14 @@ Response:
 ```
 
 #### Get SIEM Statistics
+
 ```http
 GET /siem/statistics?time_range=24
 Authorization: Bearer <token>
 ```
 
 Response:
+
 ```json
 {
   "total_alerts": 150,
@@ -129,22 +139,26 @@ Response:
 ```
 
 #### Get Wazuh Alerts
+
 ```http
 GET /wazuh/alerts?level=10&limit=100
 Authorization: Bearer <token>
 ```
 
 **Query Parameters:**
+
 - `level` (int): Minimum alert level
 - `limit` (int): Maximum results
 
 #### Get Wazuh Agents
+
 ```http
 GET /wazuh/agents?status=active
 Authorization: Bearer <token>
 ```
 
 **Query Parameters:**
+
 - `status` (string): Filter by status (active, disconnected)
 
 ---
@@ -152,6 +166,7 @@ Authorization: Bearer <token>
 ### Threat Intelligence
 
 #### Enrich IOC
+
 ```http
 POST /threat-intel/enrich
 Authorization: Bearer <token>
@@ -165,6 +180,7 @@ Content-Type: application/json
 ```
 
 Response:
+
 ```json
 {
   "ioc_value": "192.168.1.100",
@@ -190,6 +206,7 @@ Response:
 ```
 
 #### Enrich Alert
+
 ```http
 POST /threat-intel/enrich-alert
 Authorization: Bearer <token>
@@ -208,6 +225,7 @@ Content-Type: application/json
 ### SOAR Playbooks
 
 #### Execute Playbook
+
 ```http
 POST /playbooks/execute
 Authorization: Bearer <token>
@@ -229,6 +247,7 @@ Content-Type: application/json
 ```
 
 Response:
+
 ```json
 {
   "execution_id": "exec-uuid-1234",
@@ -248,6 +267,7 @@ Response:
 ```
 
 #### Create Playbook Template
+
 ```http
 POST /playbooks/create-template
 Authorization: Bearer <token>
@@ -264,6 +284,7 @@ Content-Type: application/json
 ### Machine Learning
 
 #### Detect Anomaly
+
 ```http
 POST /ml/anomaly/detect
 Authorization: Bearer <token>
@@ -279,6 +300,7 @@ Content-Type: application/json
 ```
 
 Response:
+
 ```json
 {
   "is_anomaly": true,
@@ -288,6 +310,7 @@ Response:
 ```
 
 #### Classify Alert
+
 ```http
 POST /ml/classify
 Authorization: Bearer <token>
@@ -302,6 +325,7 @@ Content-Type: application/json
 ```
 
 Response:
+
 ```json
 {
   "classification": "brute_force",
@@ -315,6 +339,7 @@ Response:
 ### Correlation Engine
 
 #### Correlate Event
+
 ```http
 POST /correlation/correlate
 Authorization: Bearer <token>
@@ -331,6 +356,7 @@ Content-Type: application/json
 ```
 
 Response:
+
 ```json
 {
   "incidents": [
@@ -348,12 +374,14 @@ Response:
 ```
 
 #### Get Correlation Statistics
+
 ```http
 GET /correlation/statistics
 Authorization: Bearer <token>
 ```
 
 Response:
+
 ```json
 {
   "total_correlation_keys": 25,
@@ -365,6 +393,7 @@ Response:
 ```
 
 #### Add Correlation Rule
+
 ```http
 POST /correlation/rules
 Authorization: Bearer <token>
@@ -387,23 +416,27 @@ Content-Type: application/json
 ### Alert Management
 
 #### List Alerts
+
 ```http
 GET /alerts?status=open&severity=high&limit=100
 Authorization: Bearer <token>
 ```
 
 **Query Parameters:**
+
 - `status` (string): Filter by status (open, investigating, closed)
 - `severity` (string): Filter by severity
 - `limit` (int): Maximum results
 
 #### Get Alert Details
+
 ```http
 GET /alerts/{alert_id}
 Authorization: Bearer <token>
 ```
 
 #### Update Alert Status
+
 ```http
 PUT /alerts/{alert_id}/status
 Authorization: Bearer <token>
@@ -419,12 +452,14 @@ Content-Type: application/json
 ### Case Management
 
 #### List Cases
+
 ```http
 GET /cases?status=open&limit=100
 Authorization: Bearer <token>
 ```
 
 **Query Parameters:**
+
 - `status` (string): Filter by status
 - `limit` (int): Maximum results
 
@@ -433,6 +468,7 @@ Authorization: Bearer <token>
 ## Error Responses
 
 ### 400 Bad Request
+
 ```json
 {
   "detail": "Invalid request parameters"
@@ -440,6 +476,7 @@ Authorization: Bearer <token>
 ```
 
 ### 401 Unauthorized
+
 ```json
 {
   "detail": "Could not validate credentials"
@@ -447,6 +484,7 @@ Authorization: Bearer <token>
 ```
 
 ### 403 Forbidden
+
 ```json
 {
   "detail": "Admin privileges required"
@@ -454,6 +492,7 @@ Authorization: Bearer <token>
 ```
 
 ### 404 Not Found
+
 ```json
 {
   "detail": "Resource not found"
@@ -461,6 +500,7 @@ Authorization: Bearer <token>
 ```
 
 ### 500 Internal Server Error
+
 ```json
 {
   "detail": "Internal server error"
@@ -489,6 +529,7 @@ GET /alerts?page=1&per_page=50
 ```
 
 Response includes:
+
 ```json
 {
   "data": [...],
@@ -524,14 +565,14 @@ class SOCAutomationClient:
     def __init__(self, base_url, username, password):
         self.base_url = base_url
         self.token = self._login(username, password)
-    
+
     def _login(self, username, password):
         response = requests.post(
             f"{self.base_url}/api/auth/login",
             data={"username": username, "password": password}
         )
         return response.json()["access_token"]
-    
+
     def get_alerts(self, time_range=24):
         response = requests.get(
             f"{self.base_url}/api/siem/alerts",
@@ -552,5 +593,6 @@ alerts = client.get_alerts()
 ---
 
 For interactive API documentation, visit:
+
 - Swagger UI: http://localhost:8000/api/docs
 - ReDoc: http://localhost:8000/api/redoc

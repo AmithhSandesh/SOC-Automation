@@ -1,5 +1,4 @@
 from elasticsearch import Elasticsearch
-from elasticsearch.exceptions import ElasticsearchException
 from typing import List, Dict, Optional
 from datetime import datetime, timedelta
 from app.config import settings
@@ -18,8 +17,12 @@ class ElasticsearchClient:
     def _connect(self):
         """Establish connection to Elasticsearch"""
         try:
+            # Construct full URL with scheme for Elasticsearch 8.x
+            scheme = "https" if settings.ELASTICSEARCH_USE_SSL else "http"
+            es_url = f"{scheme}://{settings.ELASTICSEARCH_HOST}:{settings.ELASTICSEARCH_PORT}"
+            
             es_config = {
-                "hosts": [f"{settings.ELASTICSEARCH_HOST}:{settings.ELASTICSEARCH_PORT}"],
+                "hosts": [es_url],
                 "verify_certs": settings.ELASTICSEARCH_USE_SSL
             }
             
@@ -97,7 +100,7 @@ class ElasticsearchClient:
             logger.info(f"Found {len(alerts)} alerts in Elasticsearch")
             return alerts
         
-        except ElasticsearchException as e:
+        except Exception as e:
             logger.error(f"Elasticsearch search error: {str(e)}")
             return []
     
@@ -126,7 +129,7 @@ class ElasticsearchClient:
             logger.info(f"Indexed alert {response['_id']} in {index}")
             return True
         
-        except ElasticsearchException as e:
+        except Exception as e:
             logger.error(f"Error indexing alert: {str(e)}")
             return False
     
@@ -181,7 +184,7 @@ class ElasticsearchClient:
             
             return response["aggregations"]["top_values"]["buckets"]
         
-        except ElasticsearchException as e:
+        except Exception as e:
             logger.error(f"Elasticsearch aggregation error: {str(e)}")
             return {}
     
@@ -244,7 +247,7 @@ class ElasticsearchClient:
             
             return response["aggregations"]
         
-        except ElasticsearchException as e:
+        except Exception as e:
             logger.error(f"Error getting statistics: {str(e)}")
             return {}
 

@@ -35,23 +35,27 @@ Modern React-based web interface for the SOC Automation Platform.
 ### Development Setup
 
 1. Install dependencies:
+
 ```bash
 cd frontend
 npm install
 ```
 
 2. Create environment file:
+
 ```bash
 cp .env.example .env
 ```
 
 3. Configure API URL in `.env`:
+
 ```env
 VITE_API_URL=http://localhost:8000
 VITE_WS_URL=ws://localhost:8000
 ```
 
 4. Start development server:
+
 ```bash
 npm run dev
 ```
@@ -61,11 +65,13 @@ The app will be available at `http://localhost:3000`
 ### Production Build
 
 1. Build the application:
+
 ```bash
 npm run build
 ```
 
 2. Preview production build:
+
 ```bash
 npm run preview
 ```
@@ -73,11 +79,13 @@ npm run preview
 ### Docker Deployment
 
 1. Build Docker image:
+
 ```bash
 docker build -t soc-automation-ui .
 ```
 
 2. Run container:
+
 ```bash
 docker run -p 80:80 soc-automation-ui
 ```
@@ -128,6 +136,7 @@ frontend/
 ## Features Guide
 
 ### Dashboard
+
 - Real-time alert statistics
 - Alert trends chart
 - Severity distribution chart
@@ -135,6 +144,7 @@ frontend/
 - System health indicators
 
 ### Alert Management
+
 - Search and filter alerts by severity and status
 - Export alerts to CSV
 - View detailed alert information
@@ -143,6 +153,7 @@ frontend/
 - Execute playbooks on alerts
 
 ### Threat Intelligence
+
 - Enrich IOCs (IP, domain, URL, hash)
 - View results from multiple sources:
   - VirusTotal
@@ -151,6 +162,7 @@ frontend/
 - Overall verdict with confidence score
 
 ### Playbooks
+
 - Select from predefined playbooks
 - Execute with custom JSON context
 - View recent execution history
@@ -158,10 +170,10 @@ frontend/
 
 ## Environment Variables
 
-| Variable | Description | Default |
-|----------|-------------|---------|
+| Variable     | Description     | Default               |
+| ------------ | --------------- | --------------------- |
 | VITE_API_URL | Backend API URL | http://localhost:8000 |
-| VITE_WS_URL | WebSocket URL | ws://localhost:8000 |
+| VITE_WS_URL  | WebSocket URL   | ws://localhost:8000   |
 
 ## API Integration
 
@@ -181,6 +193,7 @@ See `src/lib/api.ts` for all available endpoints.
 ### Theming
 
 Colors are defined in `tailwind.config.js`:
+
 ```javascript
 colors: {
   primary: { ... },
@@ -214,11 +227,13 @@ frontend:
 ### With Nginx
 
 1. Build the application:
+
 ```bash
 npm run build
 ```
 
 2. Copy `dist/` contents to web server:
+
 ```bash
 cp -r dist/* /var/www/html/
 ```
@@ -243,16 +258,19 @@ VITE_API_URL=https://api.example.com npm run build
 ## Troubleshooting
 
 ### API Connection Issues
+
 - Verify backend is running on port 8000
 - Check CORS settings in backend
 - Verify `VITE_API_URL` in `.env`
 
 ### WebSocket Not Connecting
+
 - Ensure backend WebSocket is enabled
 - Check `VITE_WS_URL` configuration
 - Verify firewall allows WebSocket connections
 
 ### Build Errors
+
 - Clear `node_modules` and reinstall: `rm -rf node_modules && npm install`
 - Clear cache: `rm -rf dist && npm run build`
 

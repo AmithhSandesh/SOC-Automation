@@ -42,6 +42,7 @@
 ## 📱 Available Interfaces
 
 ### 1. Web Dashboard (Primary Interface)
+
 ```
 🌐 URL: http://localhost:3000
 👤 Login: admin / Admin@123456
@@ -74,6 +75,7 @@ Features:
 ```
 
 ### 2. API Documentation (Interactive)
+
 ```
 📚 URL: http://localhost:8000/api/docs
 
@@ -89,6 +91,7 @@ Explore 40+ API endpoints:
 ```
 
 ### 3. Health Monitoring
+
 ```
 ❤️ URL: http://localhost:8000/health
 📊 Metrics: http://localhost:9090/metrics
@@ -97,6 +100,7 @@ Explore 40+ API endpoints:
 ## 🎯 Quick Actions
 
 ### Login & Explore
+
 ```
 1. Open http://localhost:3000
 2. Login: admin / Admin@123456
@@ -105,6 +109,7 @@ Explore 40+ API endpoints:
 ```
 
 ### Manage Alerts
+
 ```
 1. Navigate to "Alerts"
 2. Use filters (Severity, Status)
@@ -113,6 +118,7 @@ Explore 40+ API endpoints:
 ```
 
 ### Enrich IOC
+
 ```
 1. Go to "Threat Intel"
 2. Enter IP: 8.8.8.8
@@ -122,6 +128,7 @@ Explore 40+ API endpoints:
 ```
 
 ### Execute Playbook
+
 ```
 1. Navigate to "Playbooks"
 2. Select "Malware Response"
@@ -133,6 +140,7 @@ Explore 40+ API endpoints:
 ## 🎨 Color Scheme
 
 ### Severity Colors
+
 ```
 🔴 Critical  - Red (danger-600)
 🟠 High      - Orange (warning-600)
@@ -141,6 +149,7 @@ Explore 40+ API endpoints:
 ```
 
 ### Status Colors
+
 ```
 🔵 Open          - Blue (primary-600)
 🟠 Investigating - Orange (warning-600)
@@ -182,6 +191,7 @@ Explore 40+ API endpoints:
 ## 🗺️ Navigation
 
 ### Sidebar Menu
+
 ```
 ╔═══════════════════════════╗
 ║  🛡️ SOC Platform          ║
@@ -204,6 +214,7 @@ Explore 40+ API endpoints:
 ## 📱 Responsive Design
 
 ### Desktop (1920x1080)
+
 ```
 ┌────────────────────────────────────────────────────────────┐
 │  [Sidebar]  [Header: Dashboard                    🟢 Online]│
@@ -218,6 +229,7 @@ Explore 40+ API endpoints:
 ```
 
 ### Tablet (768x1024)
+
 ```
 ┌────────────────────────────────────┐
 │  [Collapsed] [Dashboard   🟢 Online]│
@@ -232,6 +244,7 @@ Explore 40+ API endpoints:
 ```
 
 ### Mobile (375x667)
+
 ```
 ┌──────────────────┐
 │ [☰] Dashboard ▼  │
@@ -264,19 +277,19 @@ Explore 40+ API endpoints:
 ## 📊 Data Flow
 
 ```
-User Action (UI) 
+User Action (UI)
     ↓
-React Component 
+React Component
     ↓
-API Client (axios) 
+API Client (axios)
     ↓
-FastAPI Backend 
+FastAPI Backend
     ↓
-Database/Services 
+Database/Services
     ↓
-Response 
+Response
     ↓
-React Query Cache 
+React Query Cache
     ↓
 UI Update
 

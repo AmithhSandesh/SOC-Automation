@@ -7,21 +7,25 @@ The SOC Automation Platform now includes a modern web-based user interface!
 ### Access the Application
 
 1. **Start all services:**
+
 ```bash
 docker-compose up -d
 ```
 
 2. **Open your browser:**
+
 - **Web Interface**: http://localhost:3000
 - **API Documentation**: http://localhost:8000/api/docs
 
 3. **Login with default credentials:**
+
 - Username: `admin`
 - Password: `Admin@123456`
 
 ### What's Included
 
 #### Frontend Stack
+
 - **React 18** with TypeScript
 - **Tailwind CSS** for styling
 - **React Router** for navigation
@@ -30,6 +34,7 @@ docker-compose up -d
 - **Socket.IO** for real-time updates
 
 #### Features
+
 - 📊 **Real-time Dashboard** - Live metrics and charts
 - 🔔 **Alert Management** - Search, filter, and manage alerts
 - 🛡️ **Threat Intelligence** - IOC enrichment interface
@@ -40,6 +45,7 @@ docker-compose up -d
 ### Development Setup
 
 #### Backend
+
 ```bash
 # Install Python dependencies
 pip install -r requirements.txt
@@ -49,6 +55,7 @@ uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 ```
 
 #### Frontend
+
 ```bash
 cd frontend
 
@@ -64,12 +71,14 @@ Frontend will be available at http://localhost:3000 with hot reload.
 ### Building for Production
 
 #### Build Frontend
+
 ```bash
 cd frontend
 npm run build
 ```
 
 #### Build Docker Images
+
 ```bash
 # Build frontend
 docker build -t soc-frontend ./frontend
@@ -92,12 +101,14 @@ docker build -t soc-backend .
 ### Environment Variables
 
 #### Frontend (.env)
+
 ```env
 VITE_API_URL=http://localhost:8000
 VITE_WS_URL=ws://localhost:8000
 ```
 
 #### Backend (.env)
+
 ```env
 # Existing backend variables
 DATABASE_URL=postgresql://...
@@ -109,21 +120,25 @@ CORS_ORIGINS=http://localhost:3000,http://localhost
 ### Troubleshooting
 
 **Frontend not loading?**
+
 - Check if port 3000 is available
 - Verify backend is running on port 8000
 - Check browser console for errors
 
 **API connection failed?**
+
 - Verify `VITE_API_URL` in frontend/.env
 - Check CORS settings in backend
 - Ensure backend health: curl http://localhost:8000/health
 
 **WebSocket not connecting?**
+
 - Verify `VITE_WS_URL` configuration
 - Check browser dev tools Network tab
 - Ensure firewall allows WebSocket connections
 
 **Docker build failing?**
+
 ```bash
 # Clean build
 docker-compose down -v
@@ -153,12 +168,14 @@ SOC-Automation/
 ### Key Technologies
 
 **Frontend:**
+
 - React 18, TypeScript, Vite
 - Tailwind CSS, Chart.js
 - React Router, TanStack Query
 - Socket.IO Client
 
 **Backend:**
+
 - FastAPI, Python 3.11
 - PostgreSQL, Redis, Elasticsearch
 - Celery, Socket.IO
