@@ -147,7 +147,7 @@ export default function Playbooks() {
       <div className="card">
         <h3 className="text-lg font-semibold mb-4">Recent Executions</h3>
         <div className="space-y-3">
-          {executions?.data?.items?.map((execution: any) => (
+          {executions?.data?.executions?.map((execution: any) => (
             <div
               key={execution.id}
               className="flex items-center justify-between p-4 bg-gray-50 rounded-lg"
@@ -164,7 +164,7 @@ export default function Playbooks() {
               <span className="badge badge-info">{execution.status}</span>
             </div>
           ))}
-          {(!executions?.data?.items || executions.data.items.length === 0) && (
+          {(!executions?.data?.executions || executions.data.executions.length === 0) && (
             <p className="text-center text-gray-500 py-4">No executions yet</p>
           )}
         </div>

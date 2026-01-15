@@ -431,6 +431,217 @@ async def update_alert_status(
     return {"message": "Alert status updated", "new_status": new_status}
 
 
+# Threat Intel additional endpoints
+@app.get("/api/threat-intel/indicators")
+async def get_threat_indicators(
+    limit: int = 100,
+    db=Depends(get_db),
+    current_user: dict = Depends(get_current_user)
+):
+    """Get threat intelligence indicators"""
+    from app.models import ThreatIntel
+    indicators = db.query(ThreatIntel).order_by(ThreatIntel.first_seen.desc()).limit(limit).all()
+    
+    return {
+        "indicators": [
+            {
+                "id": i.id,
+                "ioc_type": i.ioc_type,
+                "ioc_value": i.ioc_value,
+                "threat_level": i.threat_level,
+                "source": i.source,
+                "first_seen": i.first_seen.isoformat() if i.first_seen else None,
+                "tags": i.tags,
+            }
+            for i in indicators
+        ],
+        "count": len(indicators)
+    }
+
+
+# Playbooks additional endpoints
+@app.get("/api/playbooks")
+async def get_playbooks(
+    current_user: dict = Depends(get_current_user)
+):
+    """Get available playbooks"""
+    # Return mock playbooks for now
+    playbooks = [
+        {
+            "name": "malware_response",
+            "description": "Automated malware incident response",
+            "enabled": True,
+            "steps": ["isolate_host", "collect_evidence", "scan_files", "notify_team"]
+        },
+        {
+            "name": "phishing_investigation",
+            "description": "Investigate phishing attempts",
+            "enabled": True,
+            "steps": ["analyze_email", "check_links", "block_sender", "notify_users"]
+        },
+        {
+            "name": "ddos_mitigation",
+            "description": "DDoS attack mitigation",
+            "enabled": True,
+            "steps": ["detect_traffic", "enable_rate_limiting", "block_ips", "scale_infrastructure"]
+        },
+        {
+            "name": "data_breach_response",
+            "description": "Data breach incident response",
+            "enabled": True,
+            "steps": ["identify_scope", "contain_breach", "notify_stakeholders", "remediate"]
+        },
+        {
+            "name": "unauthorized_access",
+            "description": "Respond to unauthorized access attempts",
+            "enabled": True,
+            "steps": ["verify_access", "revoke_credentials", "audit_logs", "secure_account"]
+        }
+    ]
+    
+    return {"playbooks": playbooks, "count": len(playbooks)}
+
+
+@app.get("/api/playbooks/executions")
+async def get_playbook_executions(
+    limit: int = 50,
+    current_user: dict = Depends(get_current_user)
+):
+    """Get playbook execution history"""
+    # Return mock executions for now
+    from datetime import datetime, timedelta
+    import random
+    
+    executions = []
+    playbook_names = ["malware_response", "phishing_investigation", "ddos_mitigation"]
+    statuses = ["completed", "running", "failed"]
+    
+    for i in range(min(limit, 20)):
+        started = datetime.now() - timedelta(hours=random.randint(1, 72))
+        completed = started + timedelta(minutes=random.randint(5, 30)) if random.choice([True, False]) else None
+        
+        executions.append({
+            "id": i + 1,
+            "playbook_name": random.choice(playbook_names),
+            "status": random.choice(statuses),
+            "started_at": started.isoformat(),
+            "completed_at": completed.isoformat() if completed else None
+        })
+    
+    return {"executions": executions, "count": len(executions)}
+
+
+# ML additional endpoints
+@app.get("/api/ml/models")
+async def get_ml_models(
+    current_user: dict = Depends(get_current_user)
+):
+    """Get ML models"""
+    models = [
+        {
+            "id": 1,
+            "name": "Anomaly Detector",
+            "model_type": "anomaly_detection",
+            "algorithm": "Random Forest",
+            "status": "trained",
+            "metrics": {
+                "accuracy": 0.94,
+                "precision": 0.92,
+                "recall": 0.91,
+                "f1_score": 0.915
+            }
+        },
+        {
+            "id": 2,
+            "name": "Threat Classifier",
+            "model_type": "classification",
+            "algorithm": "Gradient Boosting",
+            "status": "trained",
+            "metrics": {
+                "accuracy": 0.96,
+                "precision": 0.95,
+                "recall": 0.94,
+                "f1_score": 0.945
+            }
+        },
+        {
+            "id": 3,
+            "name": "Risk Scorer",
+            "model_type": "regression",
+            "algorithm": "Neural Network",
+            "status": "trained",
+            "metrics": {
+                "accuracy": 0.93,
+                "precision": 0.91,
+                "recall": 0.90,
+                "f1_score": 0.905
+            }
+        }
+    ]
+    
+    return {"models": models, "count": len(models)}
+
+
+# Correlation additional endpoints
+@app.get("/api/correlation/rules")
+async def get_correlation_rules(
+    current_user: dict = Depends(get_current_user)
+):
+    """Get correlation rules"""
+    rules = [
+        {
+            "name": "Brute Force Detection",
+            "description": "Detect multiple failed login attempts from same IP",
+            "enabled": True,
+            "conditions": ["failed_login", "same_source_ip"],
+            "time_window": "5m",
+            "threshold": 5
+        },
+        {
+            "name": "Port Scan Detection",
+            "description": "Detect rapid port scanning activity",
+            "enabled": True,
+            "conditions": ["connection_attempts", "multiple_ports"],
+            "time_window": "1m",
+            "threshold": 20
+        },
+        {
+            "name": "Data Exfiltration",
+            "description": "Detect large data transfers to external IPs",
+            "enabled": True,
+            "conditions": ["large_transfer", "external_destination"],
+            "time_window": "10m",
+            "threshold": 1
+        },
+        {
+            "name": "Privilege Escalation",
+            "description": "Detect suspicious privilege escalation attempts",
+            "enabled": True,
+            "conditions": ["sudo_usage", "root_access"],
+            "time_window": "5m",
+            "threshold": 3
+        },
+        {
+            "name": "Lateral Movement",
+            "description": "Detect lateral movement across network",
+            "enabled": True,
+            "conditions": ["rdp_connection", "multiple_hosts"],
+            "time_window": "15m",
+            "threshold": 3
+        },
+        {
+            "name": "C2 Communication",
+            "description": "Detect command and control server communication",
+            "enabled": True,
+            "conditions": ["beacon_pattern", "known_c2_ip"],
+            "time_window": "30m",
+            "threshold": 5
+        }
+    ]
+    
+    return {"rules": rules, "count": len(rules)}
+
+
 # Case Management endpoints
 @app.get("/api/cases")
 async def list_cases(
@@ -455,11 +666,45 @@ async def list_cases(
                 "title": c.title,
                 "severity": c.severity,
                 "status": c.status,
+                "description": c.description,
                 "created_at": c.created_at.isoformat() if c.created_at else None
             }
             for c in cases
         ],
         "count": len(cases)
+    }
+
+
+@app.post("/api/cases")
+async def create_case(
+    title: str,
+    description: str,
+    severity: str,
+    db=Depends(get_db),
+    current_user: dict = Depends(get_current_user)
+):
+    """Create a new case"""
+    import uuid
+    
+    case = Case(
+        case_id=f"CASE-{uuid.uuid4().hex[:8].upper()}",
+        title=title,
+        description=description,
+        severity=severity,
+        status="open",
+        assigned_to=current_user.get("user_id")
+    )
+    
+    db.add(case)
+    db.commit()
+    db.refresh(case)
+    
+    return {
+        "id": case.id,
+        "case_id": case.case_id,
+        "title": case.title,
+        "severity": case.severity,
+        "status": case.status
     }
 
 

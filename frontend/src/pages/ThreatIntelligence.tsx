@@ -1,11 +1,14 @@
 import { useState } from "react";
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQuery } from "@tanstack/react-query";
 import { threatIntelAPI } from "../lib/api";
 import {
   FiSearch,
   FiAlertCircle,
   FiCheckCircle,
   FiXCircle,
+  FiGlobe,
+  FiHash,
+  FiLink,
 } from "react-icons/fi";
 import toast from "react-hot-toast";
 
@@ -13,6 +16,12 @@ export default function ThreatIntelligence() {
   const [iocValue, setIocValue] = useState("");
   const [iocType, setIocType] = useState("ip");
   const [result, setResult] = useState<any>(null);
+
+  const { data: indicators } = useQuery({
+    queryKey: ["threat-indicators"],
+    queryFn: () => threatIntelAPI.getIndicators({ limit: 50 }),
+    refetchInterval: 60000,
+  });
 
   const enrichMutation = useMutation({
     mutationFn: () => threatIntelAPI.enrichIOC(iocValue, iocType),
@@ -57,6 +66,37 @@ export default function ThreatIntelligence() {
         return <FiCheckCircle className="text-success-600" />;
       default:
         return null;
+    }
+  };
+
+  const getTypeIcon = (type: string) => {
+    switch (type?.toLowerCase()) {
+      case "ip":
+      case "ipv4":
+        return <FiGlobe className="text-blue-600" />;
+      case "domain":
+      case "url":
+        return <FiLink className="text-purple-600" />;
+      case "hash":
+      case "md5":
+      case "sha256":
+        return <FiHash className="text-orange-600" />;
+      default:
+        return <FiAlertCircle className="text-gray-600" />;
+    }
+  };
+
+  const getThreatLevelColor = (level: string) => {
+    switch (level?.toLowerCase()) {
+      case "critical":
+      case "high":
+        return "bg-red-100 text-red-800";
+      case "medium":
+        return "bg-yellow-100 text-yellow-800";
+      case "low":
+        return "bg-green-100 text-green-800";
+      default:
+        return "bg-gray-100 text-gray-800";
     }
   };
 
@@ -216,6 +256,83 @@ export default function ThreatIntelligence() {
           </div>
         </div>
       )}
+
+      {/* Known Indicators */}
+      <div className="card">
+        <h3 className="text-lg font-semibold mb-4">
+          Known Indicators ({indicators?.data?.count || 0})
+        </h3>
+        <div className="overflow-x-auto">
+          <table className="w-full">
+            <thead className="bg-gray-50 border-b border-gray-200">
+              <tr>
+                <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+                  Type
+                </th>
+                <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+                  Indicator
+                </th>
+                <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+                  Threat Level
+                </th>
+                <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+                  Source
+                </th>
+                <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+                  Tags
+                </th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-gray-200">
+              {indicators?.data?.indicators?.slice(0, 10).map((indicator: any) => (
+                <tr key={indicator.id} className="hover:bg-gray-50">
+                  <td className="px-4 py-3">
+                    <div className="flex items-center space-x-2">
+                      {getTypeIcon(indicator.ioc_type)}
+                      <span className="text-sm text-gray-600">
+                        {indicator.ioc_type}
+                      </span>
+                    </div>
+                  </td>
+                  <td className="px-4 py-3 font-mono text-xs text-gray-900">
+                    {indicator.ioc_value?.substring(0, 50)}
+                    {indicator.ioc_value?.length > 50 ? "..." : ""}
+                  </td>
+                  <td className="px-4 py-3">
+                    <span
+                      className={`badge ${getThreatLevelColor(
+                        indicator.threat_level
+                      )}`}
+                    >
+                      {indicator.threat_level}
+                    </span>
+                  </td>
+                  <td className="px-4 py-3 text-sm text-gray-600">
+                    {indicator.source}
+                  </td>
+                  <td className="px-4 py-3">
+                    <div className="flex flex-wrap gap-1">
+                      {indicator.tags?.slice(0, 2).map((tag: string, idx: number) => (
+                        <span
+                          key={idx}
+                          className="badge badge-info text-xs"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          {(!indicators?.data?.indicators || indicators.data.indicators.length === 0) && (
+            <p className="text-center text-gray-500 py-8">
+              No indicators found
+            </p>
+          )}
+        </div>
+      </div>
     </div>
   );
 }

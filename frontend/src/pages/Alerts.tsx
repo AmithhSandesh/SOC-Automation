@@ -27,7 +27,7 @@ export default function Alerts() {
     refetchInterval: 15000,
   });
 
-  const alerts = data?.data?.items || [];
+  const alerts = data?.data?.alerts || [];
 
   const handleExport = () => {
     const csv = [
